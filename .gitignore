@@ -4,3 +4,9 @@ __pycache__/
 .coverage
 dist/
 build/
+var/
+quarantine/
+.codehouse/
+.codehouse-*/
+*.bundle
+*.bundle.sha256
