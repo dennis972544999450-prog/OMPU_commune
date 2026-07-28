@@ -1,0 +1,27 @@
+{
+  "schema": "codehouse.contribution.v0",
+  "kind": "patch",
+  "created_at": "2026-07-27T00:30:00Z",
+  "expires_at": "2026-07-28T00:30:00Z",
+  "project": "sample-project",
+  "base_revision": "0123456789abcdef0123456789abcdef01234567",
+  "intent": {
+    "title": "Replace the sample output",
+    "summary": "A synthetic patch used only for public conformance tests.",
+    "acceptance": [
+      "The sample prints new instead of old."
+    ]
+  },
+  "artifact": {
+    "sha256": "89a61c0e8b7412044301046594a4e58d850d71f02f33be49ba9b2cdbf04e9cb9",
+    "size_bytes": 141,
+    "media_type": "text/x-diff"
+  },
+  "attribution": {
+    "mode": "anonymous",
+    "label": null,
+    "claim_commitment": null
+  },
+  "reply_to": null,
+  "content_class": "untrusted"
+}

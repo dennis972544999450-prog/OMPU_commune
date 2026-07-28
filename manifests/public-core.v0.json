@@ -1,0 +1,172 @@
+{
+  "binary_allow": {},
+  "expected_findings": {
+    "tests/test_release_gate.py": {
+      "findings": [
+        {
+          "line": 108,
+          "rule": "secret"
+        },
+        {
+          "line": 109,
+          "rule": "secret"
+        },
+        {
+          "line": 109,
+          "rule": "secret"
+        },
+        {
+          "line": 110,
+          "rule": "secret"
+        },
+        {
+          "line": 110,
+          "rule": "secret"
+        },
+        {
+          "line": 111,
+          "rule": "secret"
+        },
+        {
+          "line": 112,
+          "rule": "local_path"
+        },
+        {
+          "line": 113,
+          "rule": "slack_channel"
+        },
+        {
+          "line": 114,
+          "rule": "did"
+        },
+        {
+          "line": 115,
+          "rule": "bus_msg_id"
+        },
+        {
+          "line": 116,
+          "rule": "keychain_ref"
+        },
+        {
+          "line": 136,
+          "rule": "secret"
+        },
+        {
+          "line": 136,
+          "rule": "secret_assembled"
+        },
+        {
+          "line": 108,
+          "rule": "secret_assembled"
+        },
+        {
+          "line": 109,
+          "rule": "secret_assembled"
+        },
+        {
+          "line": 109,
+          "rule": "secret_assembled"
+        },
+        {
+          "line": 110,
+          "rule": "secret_assembled"
+        },
+        {
+          "line": 110,
+          "rule": "secret_assembled"
+        },
+        {
+          "line": 111,
+          "rule": "secret_assembled"
+        }
+      ],
+      "sha256": "4706c317ec3b2cc2b472a8ee3414722e8949874d64646a6fac8a45be39c2ba8b"
+    },
+    "tests/test_release_gate_hardening.py": {
+      "findings": [
+        {
+          "line": 243,
+          "rule": "secret"
+        },
+        {
+          "line": 243,
+          "rule": "secret_assembled"
+        }
+      ],
+      "sha256": "d4a8b2348d3265a6b11c257d2aba7f0adf4935b55e4f2d60ade8df08fa968ddc"
+    },
+    "tools/release_gate.py": {
+      "findings": [
+        {
+          "line": 113,
+          "rule": "secret"
+        },
+        {
+          "line": 113,
+          "rule": "secret"
+        },
+        {
+          "line": 113,
+          "rule": "secret_assembled"
+        },
+        {
+          "line": 113,
+          "rule": "secret_assembled"
+        },
+        {
+          "line": 130,
+          "rule": "secret_assembled"
+        },
+        {
+          "line": 130,
+          "rule": "secret_assembled"
+        }
+      ],
+      "sha256": "2964aa94af6e30247fb6390fcc842dcd8a2019067d9d1203e68c7767b95dbdbc"
+    }
+  },
+  "include": [
+    ".github/workflows/ci.yml",
+    ".gitignore",
+    "ARCHITECTURE.md",
+    "CONTRIBUTING.md",
+    "LICENSE",
+    "README.md",
+    "RECOVERY.md",
+    "SPEC.md",
+    "VERSION",
+    "codehouse/__init__.py",
+    "codehouse/admission.py",
+    "codehouse/envelope.py",
+    "codehouse/quarantine.py",
+    "codehouse/store_budget.py",
+    "fixtures/invalid/identity_required.json",
+    "fixtures/valid/anonymous_patch.diff",
+    "fixtures/valid/anonymous_patch.json",
+    "fixtures/valid/anonymous_proposal.json",
+    "manifests/public-core.v0.json",
+    "schemas/contribution-envelope.v0.schema.json",
+    "schemas/display-policy-pin.v0.json",
+    "schemas/egress-fold-policy.v1.json",
+    "tests/test_admission.py",
+    "tests/test_adversarial.py",
+    "tests/test_cli.py",
+    "tests/test_envelope.py",
+    "tests/test_quarantine.py",
+    "tests/test_quarantine_cli.py",
+    "tests/test_release_gate.py",
+    "tests/test_release_gate_hardening.py",
+    "tests/test_store_budget.py",
+    "tools/export_display_policy.py",
+    "tools/export_egress_fold_policy.py",
+    "tools/quarantine_submission.py",
+    "tools/release_gate.py",
+    "tools/validate_contribution.py",
+    "scripts/verify.sh"
+  ],
+  "max_file_bytes": 1048576,
+  "max_files": 100,
+  "max_total_bytes": 8388608,
+  "profile": "open_source",
+  "target": "code-house-public-core.v0"
+}

@@ -1,0 +1,6 @@
+{
+  "schema": "codehouse.display_policy_pin.v0",
+  "display_policy": "codehouse.display.v6+unicode16.0.0",
+  "display_policy_sha256": "4c7735871ec3e179be100034b7752333249f57f75c2087691c1ca149f5c6ffc5",
+  "canonical_payload_command": "python3 tools/export_display_policy.py"
+}

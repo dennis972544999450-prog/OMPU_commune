@@ -1,0 +1,7 @@
+diff --git a/example.py b/example.py
+index 76d4bb8..f12f70c 100644
+--- a/example.py
++++ b/example.py
+@@ -1 +1 @@
+-print("old")
++print("new")
