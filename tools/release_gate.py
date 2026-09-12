@@ -168,7 +168,7 @@ TEXT_SUFFIXES = frozenset(
         ".toml",
         ".cfg",
         ".ini",
-        ".js",
+        ".js", ".mjs",
         ".ts",
         ".html",
         ".css",

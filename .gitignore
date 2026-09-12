@@ -10,3 +10,6 @@ quarantine/
 .codehouse-*/
 *.bundle
 *.bundle.sha256
+node_modules/
+runtime/
+deploy-private/

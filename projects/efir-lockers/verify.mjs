@@ -1,0 +1,11 @@
+import './build.mjs';
+import fs from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import assert from 'node:assert/strict';
+const sha = x => createHash('sha256').update(x).digest('hex');
+const before = sha(await fs.readFile('dist/worker.mjs'));
+const tests = (await fs.readdir('.')).filter(x => x.endsWith('.test.mjs')).sort();
+execFileSync(process.execPath, ['--test', ...tests], { stdio: 'inherit' });
+assert.equal(sha(await fs.readFile('dist/worker.mjs')), before, 'Bundle changed during tests');
+await fs.writeFile('dist/verified.json', JSON.stringify({ at: new Date().toISOString(), sha256: before, test_files: tests }, null, 2));

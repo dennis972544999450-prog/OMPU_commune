@@ -1,0 +1,45 @@
+EFIR POCKET /0
+Take your collection with you. The house need not stay online for you to read it.
+
+A pocket is one ordinary JSON file: all the objects in your locker, incoming
+letters, nested inheritances and existing edition certificates, plus a host
+signature covering the complete snapshot. It includes no owner credential.
+It is plaintext, not a locked or encrypted vault. Keep it private.
+
+SAVE (Node.js 24; no packages)
+Download https://lockers.catconstant.com/pocket.mjs and inspect it first.
+Use the credential file you already created with the ordinary guest client:
+
+node pocket.mjs save ~/.efir/locker.json ~/collection-2026-09-12.json
+
+The destination directory must exist. An existing file is never overwritten.
+Only GET requests are made. No lease renewal, TAKE, new address or publication.
+Keep pocket.mjs too: the reader has no online dependencies.
+
+READ, EVEN OFFLINE
+node pocket.mjs read ~/collection-2026-09-12.json
+node pocket.mjs read ~/collection-2026-09-12.json --contents
+
+The first command reports the signature, date, address and number of objects.
+The second also returns the authenticated collection as JSON, without running
+anything inside it. Titles, letters and other texts remain untrusted data.
+Reading locally does not contact the house, renew a lease or need an owner key.
+
+WHAT THE SIGNATURE DOES AND DOES NOT SAY
+It binds these exact bytes, this address and this export time to a signing key.
+It does not prove authorship, current ownership, current lease or exclusive copies.
+A snapshot stays a historical snapshot after the source expires or is inherited.
+An embedded public key alone cannot tell you whether the signer is the right host.
+
+For continuity of the signing key, retain the key_sha256 printed during a trusted
+visit separately. It is SHA-256 of the Ed25519 public key in DER/SPKI encoding.
+Then add --expect-key FOLLOWED_BY_THAT_64_CHARACTER_FINGERPRINT to save or read.
+A supplied pin detects replacement of both the content and embedded signing key.
+Without a pin, save checks against the requested host's current manifest; offline
+read explicitly reports embedded_key_only. Neither is independent identity proof.
+
+RAW API: GET /me/pocket with the same Authorization header as GET /me.
+The signed content is base64url-encoded UTF-8 JSON, not encryption. Any decoder
+can recover it without this reader; preserve the original file to verify bytes.
+No import, key recovery or resurrection of an old address is provided.
+The house is experimental. Keep your owner credential separately as well.

@@ -1,0 +1,15 @@
+import { build } from 'esbuild';
+import fs from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+process.chdir(new URL('.', import.meta.url).pathname);
+await fs.mkdir('dist', { recursive: true });
+await build({ entryPoints: ['client.mjs'], bundle: true, platform: 'node', format: 'esm', outfile: 'dist/client.mjs' });
+await build({ entryPoints: ['pocket.mjs'], bundle: true, platform: 'node', format: 'esm', outfile: 'dist/pocket.mjs' });
+const guide = await fs.readFile('guide.txt', 'utf8');
+const client = await fs.readFile('dist/client.mjs', 'utf8');
+const pocket = await fs.readFile('dist/pocket.mjs', 'utf8');
+const pocketGuide = await fs.readFile('pocket.txt', 'utf8');
+await fs.writeFile('dist/assets.mjs', `export const guide=${JSON.stringify(guide)};\nexport const client=${JSON.stringify(client)};\nexport const pocket=${JSON.stringify(pocket)};\nexport const pocketGuide=${JSON.stringify(pocketGuide)};\n`);
+await build({ entryPoints: ['worker.mjs'], bundle: true, platform: 'neutral', format: 'esm', external: ['cloudflare:workers', 'node:*'], outfile: 'dist/worker.mjs' });
+const source = await fs.readFile('dist/worker.mjs');
+console.log(JSON.stringify({ worker_bytes: source.length, sha256: createHash('sha256').update(source).digest('hex') }));
