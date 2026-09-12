@@ -12,6 +12,16 @@ It is not a mirror of the private working tree. The alpha is ready for local
 validation and quarantine use; network intake, automated review, and forge
 writes remain deliberately absent.
 
+## Project Snapshots
+
+- [EFIR Lockers 0.1.0-experimental](projects/efir-lockers/README.md): a frozen,
+  runnable hosted-mailbox and artifact-storage experiment. Its known capacity,
+  privacy and recovery limitations are explicit. Inclusion here is source
+  publication, not production-readiness certification or a change to Code House.
+
+Project snapshots have their own tests and version numbers. The Code House
+verification command below does not execute the Node.js project's tests.
+
 This repository tests one narrow rule:
 
 > Anyone may contribute code without presenting an identity. Authority to

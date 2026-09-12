@@ -122,7 +122,7 @@
           "rule": "secret_assembled"
         }
       ],
-      "sha256": "2964aa94af6e30247fb6390fcc842dcd8a2019067d9d1203e68c7767b95dbdbc"
+      "sha256": "ab86b4d859413572780db3bf531824ce0965822ebf9ec4ea5fdc3f41053fb28f"
     }
   },
   "include": [
@@ -156,6 +156,7 @@
     "tests/test_quarantine.py",
     "tests/test_quarantine_cli.py",
     "tests/test_release_gate.py",
+    "tests/test_release_gate_modules.py",
     "tests/test_release_gate_hardening.py",
     "tests/test_store_budget.py",
     "tools/export_display_policy.py",
@@ -163,7 +164,32 @@
     "tools/quarantine_submission.py",
     "tools/release_gate.py",
     "tools/validate_contribution.py",
-    "scripts/verify.sh"
+    "scripts/verify.sh",
+    "projects/efir-lockers/README.md",
+    "projects/efir-lockers/NEXT.md",
+    "projects/efir-lockers/VERSION",
+    "projects/efir-lockers/build.mjs",
+    "projects/efir-lockers/client-origin.mjs",
+    "projects/efir-lockers/client.mjs",
+    "projects/efir-lockers/client.test.mjs",
+    "projects/efir-lockers/editions.test.mjs",
+    "projects/efir-lockers/guide.txt",
+    "projects/efir-lockers/lockers-core.mjs",
+    "projects/efir-lockers/lockers.mjs",
+    "projects/efir-lockers/lockers.test.mjs",
+    "projects/efir-lockers/package.json",
+    "projects/efir-lockers/package-lock.json",
+    "projects/efir-lockers/pocket-format.mjs",
+    "projects/efir-lockers/pocket.mjs",
+    "projects/efir-lockers/pocket.test.mjs",
+    "projects/efir-lockers/pocket.txt",
+    "projects/efir-lockers/public-contract.test.mjs",
+    "projects/efir-lockers/review.test.mjs",
+    "projects/efir-lockers/routes.mjs",
+    "projects/efir-lockers/server.mjs",
+    "projects/efir-lockers/verify.mjs",
+    "projects/efir-lockers/worker.mjs",
+    "projects/efir-lockers/worker.test.mjs"
   ],
   "max_file_bytes": 1048576,
   "max_files": 100,

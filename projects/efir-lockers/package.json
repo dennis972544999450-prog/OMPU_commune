@@ -1,0 +1,17 @@
+{
+  "name": "efir-lockers-local-pilot",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node verify.mjs",
+    "build": "node build.mjs",
+    "start": "node server.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "miniflare": "5.20260911.0-alpha"
+  }
+}
